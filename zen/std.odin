@@ -163,43 +163,43 @@ get_module_function_signature :: proc(
 	case .TIME:
 		switch fn_name {
 		case "clock":
-			return tapp(.FUNCTION, {number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t})), nil
 		case "clock_ms":
-			return tapp(.FUNCTION, {number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t})), nil
 		}
 	case .MATH:
 		switch fn_name {
 		case "sin":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "cos":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "tan":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "sqrt":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "ln":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "pow":
-			return tapp(.FUNCTION, {number_t, number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t, number_t})), nil
 		case "floor":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "ceil":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "round":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "abs":
-			return tapp(.FUNCTION, {number_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, number_t})), nil
 		case "rand":
-			return tapp(.FUNCTION, {number_t}), nil
+			return Type(tapp(.FUNCTION, {number_t})), nil
 		}
 	case .OS:
 		switch fn_name {
 		case "read":
-			return tapp(.FUNCTION, {string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t})), nil
 		case "write":
-			return tapp(.FUNCTION, {string_t, string_t, string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t, string_t, string_t})), nil
 		case "args":
-			return tapp(.FUNCTION, {tapp(.LIST, {string_t})}), nil
+			return Type(tapp(.FUNCTION, {tapp(.LIST, {string_t})})), nil
 		}
 	case .LIST:
 		switch fn_name {
@@ -216,34 +216,34 @@ get_module_function_signature :: proc(
 			a := fresh(tc)
 			return tquant({a}, tapp(.FUNCTION, {tapp(.LIST, {a}), tapp(.LIST, {a})})), nil
 		case "sum":
-			return tapp(.FUNCTION, {tapp(.LIST, {number_t}), number_t}), nil
+			return Type(tapp(.FUNCTION, {tapp(.LIST, {number_t}), number_t})), nil
 		}
 	case .STRING:
 		switch fn_name {
 		case "chomp":
-			return tapp(.FUNCTION, {string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t})), nil
 		case "replace":
-			return tapp(.FUNCTION, {string_t, string_t, string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t, string_t, string_t})), nil
 		case "slice":
-			return tapp(.FUNCTION, {string_t, number_t, number_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, number_t, number_t, string_t})), nil
 		case "index":
-			return tapp(.FUNCTION, {string_t, number_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, number_t, string_t})), nil
 		case "chars":
-			return tapp(.FUNCTION, {string_t, tapp(.LIST, {string_t})}), nil
+			return Type(tapp(.FUNCTION, {string_t, tapp(.LIST, {string_t})})), nil
 		case "split_lines":
-			return tapp(.FUNCTION, {string_t, tapp(.LIST, {string_t})}), nil
+			return Type(tapp(.FUNCTION, {string_t, tapp(.LIST, {string_t})})), nil
 		case "upcase":
-			return tapp(.FUNCTION, {string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t})), nil
 		case "downcase":
-			return tapp(.FUNCTION, {string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t})), nil
 		case "reverse":
-			return tapp(.FUNCTION, {string_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, string_t})), nil
 		case "asciichar":
-			return tapp(.FUNCTION, {number_t, string_t}), nil
+			return Type(tapp(.FUNCTION, {number_t, string_t})), nil
 		case "asciinum":
-			return tapp(.FUNCTION, {string_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, number_t})), nil
 		case "byte_size":
-			return tapp(.FUNCTION, {string_t, number_t}), nil
+			return Type(tapp(.FUNCTION, {string_t, number_t})), nil
 		}
 	case .RESULT:
 		switch fn_name {
@@ -293,9 +293,9 @@ get_global_builtin_function_signature :: proc(
 		a := fresh(tc)
 		return tquant({a}, tapp(.FUNCTION, {a, nil_t}))
 	case .GETS:
-		return tapp(.FUNCTION, {string_t})
+		return Type(tapp(.FUNCTION, {string_t}))
 	case .PANIC:
-		return tapp(.FUNCTION, {string_t, never_t})
+		return Type(tapp(.FUNCTION, {string_t, never_t}))
 	case .ASSERT:
 		a := fresh(tc)
 		return tquant({a}, tapp(.FUNCTION, {a, nil_t}))
@@ -315,14 +315,14 @@ get_global_builtin_function_signature :: proc(
 		a := fresh(tc)
 		return tquant({a}, tapp(.FUNCTION, {a, string_t}))
 	case .PARSE:
-		return tapp(.FUNCTION, {string_t, number_t})
+		return Type(tapp(.FUNCTION, {string_t, number_t}))
 	case .COPY:
 		a := fresh(tc)
 		return tquant({a}, tapp(.FUNCTION, {a, a}))
 	case .DIRNAME:
-		return tapp(.FUNCTION, {string_t})
+		return Type(tapp(.FUNCTION, {string_t}))
 	case .FILENAME:
-		return tapp(.FUNCTION, {string_t})
+		return Type(tapp(.FUNCTION, {string_t}))
 	case .OK:
 		t := fresh(tc)
 		e := fresh(tc)

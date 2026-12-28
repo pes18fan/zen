@@ -313,7 +313,7 @@ test_substitution_combine_recursively :: proc(t: ^tt.T) {
 // is the result of free_vars() on a type variable the variable itself?
 @(test)
 test_free_vars_type_variable :: proc(t: ^tt.T) {
-	fvs := free_vars(TypeVariable{idx = 42})
+	fvs := free_vars(Type(TypeVariable{idx = 42}))
 	defer delete(fvs)
 	tt.expect(t, TypeVariable{idx = 42} in fvs)
 	tt.expect(t, len(fvs) == 1)
@@ -326,7 +326,7 @@ test_free_vars_type_application :: proc(t: ^tt.T) {
 		constructor = .FUNCTION,
 		args        = {TypeVariable{idx = 0}, TypeVariable{idx = 1}},
 	}
-	fvs := free_vars(ty)
+	fvs := free_vars(Type(ty))
 	defer delete(fvs)
 	tt.expect(t, TypeVariable{idx = 0} in fvs)
 	tt.expect(t, TypeVariable{idx = 1} in fvs)
@@ -422,9 +422,9 @@ test_scope_push_pop :: proc(t: ^tt.T) {
 	push_function_scope(&tc)
 	defer pop_function_scope(&tc)
 
-	bind_type(tc.ctx, "x", TypeFunctionApplication{constructor = .NUMBER})
+	bind_type(tc.ctx, "x", Type(TypeFunctionApplication{constructor = .NUMBER}))
 	push_scope(tc.ctx)
-	bind_type(tc.ctx, "y", TypeFunctionApplication{constructor = .BOOL})
+	bind_type(tc.ctx, "y", Type(TypeFunctionApplication{constructor = .BOOL}))
 
 	// if any of the resolve_types panic we failed
 	_ = resolve_type(&tc, "x", {})

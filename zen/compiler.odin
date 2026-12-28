@@ -1491,7 +1491,7 @@ init_compiler :: proc(c: ^Compiler, cg: ^Codegen, name: Token, type: FunctionTyp
 
 	/* DON'T FORGET to set current_compiler to the new compiler!
 	Took me WAAAAAAAAAAY too long to figure out I was missing this. */
-	cg.current_compiler = c
+	cg.current_compiler = (^Compiler)(rawptr(c))
 	c.function = new_function(cg.gc)
 
 	if type != .SCRIPT {

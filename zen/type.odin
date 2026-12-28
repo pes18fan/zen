@@ -118,7 +118,7 @@ fresh :: #force_inline proc(tc: ^TypeChecker) -> TypeVariable {
 	var := TypeVariable{idx}
 	when ODIN_DEBUG {
 		if opt.log_checker {
-			fmt.eprintfln("-- create fresh type variable %v", type_string(var, true))
+			fmt.eprintfln("-- create fresh type variable %v", type_string(Type(var), true))
 		}
 	}
 

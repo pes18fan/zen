@@ -128,9 +128,9 @@ resolve_type_with_module_info :: proc(
 
 		// NOTE: technically the type is in the global context, but for now we're
 		// just keeping it in whichever context it is required in
-		bind_type(tc.ctx, strings.clone(name), alpha)
+		bind_type(tc.ctx, strings.clone(name), Type(alpha))
 
-		return alpha, var.is_module
+		return Type(alpha), var.is_module
 	}
 
 	// nothing found at all
@@ -419,7 +419,7 @@ combine_substitutions :: proc(s1: Substitution, s2: Substitution) -> Substitutio
 					"substitutions %v and %v map same variable %v to different values",
 					subst_string(s1, true),
 					subst_string(s2, true),
-					type_string(var, true),
+					type_string(Type(var), true),
 				)
 			}
 		}
@@ -577,7 +577,7 @@ try_unify :: proc(
 				}
 			}
 
-			never_string := type_string(type_never, false)
+			never_string := type_string(Type(type_never), false)
 			expected_type_string := type_string(expected, false)
 
 			return nil, fmt.tprintf(
@@ -800,7 +800,7 @@ infer_type :: proc(
 		if opt.log_checker {
 			fmt.eprintfln(
 				"-- infer %v as %v via %v",
-				type_string(alpha, true),
+				type_string(Type(alpha), true),
 				type_string(res, true),
 				subst_string(s, true),
 			)
@@ -1024,7 +1024,7 @@ check_type :: proc(
 		push_scope(tc.ctx)
 
 		loop_var := fresh(tc)
-		bind_type(tc.ctx, strings.clone(e.var_name.lexeme), loop_var) // fresh typevar for for-in loop variable
+		bind_type(tc.ctx, strings.clone(e.var_name.lexeme), Type(loop_var)) // fresh typevar for for-in loop variable
 		any_list := tapp(.LIST, {loop_var})
 		s_iter := check_type(tc, e.iterable, any_list, "iterable") or_return // for-in only works for lists
 		apply_substitution(s_iter, tc.ctx)
@@ -1662,7 +1662,7 @@ subst_string :: proc(subst: Substitution, $debugging: bool) -> string {
 	count := 0
 	fmt.sbprint(&sb, "{")
 	for var, ty in subst {
-		var_string := type_string(var, debugging)
+		var_string := type_string(Type(var), debugging)
 		ty_string := type_string(ty, debugging)
 
 		fmt.sbprintf(&sb, "%v |-> %v%s", var_string, ty_string, ", " if count < sz - 1 else "")

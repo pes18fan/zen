@@ -27,7 +27,7 @@ init_semantic_compiler :: proc(sm: ^Semantic, c: ^SemanticCompiler, type: Functi
 		local_count = 0,
 	}
 
-	sm.current_compiler = c
+	sm.current_compiler = (^SemanticCompiler)(rawptr(c))
 }
 
 /* Pop back to the enclosing compiler when we exit a function scope. */
